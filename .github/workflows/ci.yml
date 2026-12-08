@@ -1,0 +1,72 @@
+# CI
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate site files
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "20"
+
+      - name: Verify package metadata and scripts
+        run: |
+          node -e "
+            const p = require('./package.json');
+            const assert = require('node:assert');
+            assert.strictEqual(p.name, 'roventis-technologies');
+            assert.ok(p.scripts && p.scripts.start, 'package.json must define a start script');
+            assert.ok(p.scripts && p.scripts.build, 'package.json must define a build script');
+            assert.ok(p.engines && p.engines.node, 'package.json must declare a Node engine');
+            console.log('package.json OK:', p.name, 'node', p.engines.node);
+          "
+
+      - name: Syntax-check JavaScript
+        run: node --check app.js && node --check server.js
+
+      - name: Run build script
+        # The build script is a placeholder by design (echo only):
+        # this is a static site and Render needs no build step.
+        run: npm run build
+
+      - name: HTML sanity checks
+        run: |
+          node -e "
+            const fs = require('node:fs');
+            const assert = require('node:assert');
+            const html = fs.readFileSync('index.html', 'utf8');
+            assert.ok(html.startsWith('<!DOCTYPE html>'), 'index.html must start with a DOCTYPE');
+            assert.ok(/<title>[^<]+<\/title>/.test(html), 'index.html must have a <title>');
+            assert.ok(html.includes('href=\"style.css\"'), 'index.html must link style.css');
+            assert.ok(html.includes('src=\"app.js\"'), 'index.html must load app.js');
+            for (const f of ['style.css', 'app.js', 'server.js', 'render.yaml']) {
+              assert.ok(fs.existsSync(f), 'missing file: ' + f);
+            }
+            console.log('HTML sanity checks OK');
+          "
+
+# What this workflow does NOT prove:
+# it validates file syntax, package metadata, and basic HTML structure
+# only. It does not render the page, run it in a browser, or test any
+# of the interactive demos.
