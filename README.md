@@ -15,9 +15,7 @@ and a meeting-transcript design. No framework, no build step, no backend.
 [![Render](https://img.shields.io/badge/Render-Static_Site-46E3B7?logo=render&logoColor=black)](render.yaml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-<!-- CI badge: add after the workflow has genuinely run:
-     [![CI](https://github.com/roventis/roventis-technologies/actions/workflows/ci.yml/badge.svg)](https://github.com/roventis/roventis-technologies/actions/workflows/ci.yml)
-     Do not display a passing badge before CI actually passes. -->
+[![CI](https://github.com/roventis/roventis-technologies/actions/workflows/ci.yml/badge.svg)](https://github.com/roventis/roventis-technologies/actions/workflows/ci.yml)
 
 *Built by [Roventis Technologies](https://github.com/roventis) · India ·
 Global remote delivery · [roventistechnologies@gmail.com](mailto:roventistechnologies@gmail.com)*
