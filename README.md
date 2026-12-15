@@ -253,3 +253,11 @@ Visit the live company website at [roventis.dpdns.org](https://roventis.dpdns.or
 - For help or questions, see [SUPPORT.md](SUPPORT.md) or email roventistechnologies@gmail.com.
 - To contribute, please read [CONTRIBUTING.md](CONTRIBUTING.md) first.
 - Security issues should be reported as described in [SECURITY.md](SECURITY.md).
+
+
+## Related Projects
+
+- [ROVENTIS RETAIL](https://github.com/roventis/roventis-retail) — offline-first desktop POS and retail management
+- [Demo E-Commerce Store](https://github.com/roventis/demo-ecommerce-store) — full-stack B2C e-commerce demo for India
+- [Misty Valley Resort](https://github.com/roventis/misty-valley-resort) — resort and events website
+- [Suma Ravi Convention Hall](https://github.com/roventis/suma-ravi-convention-hall) — convention hall website
