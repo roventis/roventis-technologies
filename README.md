@@ -246,3 +246,10 @@ MIT — see [LICENSE](LICENSE). Copyright (c) 2026 Roventis Technologies.
 
 Visit the live company website at [roventis.dpdns.org](https://roventis.dpdns.org).
 
+
+
+## Support and Contributing
+
+- For help or questions, see [SUPPORT.md](SUPPORT.md) or email roventistechnologies@gmail.com.
+- To contribute, please read [CONTRIBUTING.md](CONTRIBUTING.md) first.
+- Security issues should be reported as described in [SECURITY.md](SECURITY.md).
